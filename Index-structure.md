@@ -2,7 +2,7 @@ The index is a JSON file with the following entries:
 
 	{
 		posts: [],
-		titles: []
+		titles: {}
 	}
 
 # Posts
