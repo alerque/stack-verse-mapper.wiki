@@ -1,1 +1,3 @@
-Welcome to the stack-verse-mapper wiki!
+# Specifications:
+
+* [[Ranking algorithm]]
