@@ -2,7 +2,7 @@ The index is a JSON file with the following entries:
 
 	{
 		posts: [],
-		titles: {}
+		questions: {}
 	}
 
 # Posts
@@ -35,6 +35,14 @@ The `osis` entry is a normalised verse reference in the OSIS format. The `book` 
 
 The `title` array of a post marks which of the `refs` entries occur in the title, by listing their index numbers, starting with 0.
 
-# Titles
+# Questions
 
-For each question in the index, the title will be stored in this object, with the key being the question's `id`.
+For each question in the index, an entry will be stored in the `questions` object, with the key being the question's `id`. Each entry has this structure:
+
+	{
+		"title": "Num. 15:36 in light of Deu. 31:28 & 31:30 - \"All the congregation of Israel\"",
+		"tags": [ "Deut", "Num" ],
+		"general_tag": 1
+	}
+
+The `title` is of course the Question's title. The `tags` array gives a list of OSIS book values for books that were found in the question's tag list. The less Bible focused sites like History don't use tags for each book of the bible, so `general_tag` will be set to `1` if a general tag like "bible", "christianity" or "judaism" is found. These general tags are defined in [config.json](https://github.com/alerque/stack-verse-mapper/blob/master/config.json). If no appropriate tags are found then neither `tags` nor `general_tag` will be present.
