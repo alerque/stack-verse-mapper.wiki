@@ -8,9 +8,9 @@ The ranking algorithm as discussed at [#9](https://github.com/alerque/stack-vers
 
     `APS = 180 - 25 * ln( SPEC + 1 )`
 
- 3. **TDRHP**: Total Distinct References Hit in Post: a raw count of distinct hits of the query to the references in a Post. The more hits (whether direct or not), the more relevant the Post is to the query, as more mentions of the queried reference occur.
+ 3. **TDRHP**: Total Distinct References Hit in Post: a raw count of distinct hits of the query to the references in a Post. The more hits (whether direct or not), the more relevant the Post is to the query, as more mentions of the queried reference occur. The hits are worth two each for questions, so if a question and its answers would be otherwise identically ranked, the question will instead be ranked higher.
 
-    `TDRHP = min( post.TDRHP, 10 )`
+    `TDRHP = min( post.TDRHP * ( is question ? 2 : 1 ), 10 )`
 
  4. **TDRHS**: Total Distinct References Hit in _Set_: Like TDRHP, this is raw count of distinct hits of the query to the references in a Set (the Parent Question and its Answers). The more hits (whether direct or not), the more relevant the Set is to the query, as more mentions of the queried reference occur. (Note that every Q&A in any particular Set will get an equal value here, but will help to rank Q&A’s in the Set higher than Sets with less hits):
 
