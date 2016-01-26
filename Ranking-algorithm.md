@@ -24,6 +24,6 @@ The ranking algorithm as discussed at [#9](https://github.com/alerque/stack-vers
 
     `QTH = question title hit ? 5 : 0`
 
- 7. **FPS**: Final Post Score, in the range of 0 to 220.
+ 7. **FPS**: Final Post Score, in the range of 0 to 230 (220 for questions due to a lower TDRHP multiplier).
 
     `FPS = APS + TDRHP + TDRHS + TAG + QTH`
